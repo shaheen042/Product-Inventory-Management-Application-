@@ -1,6 +1,6 @@
 # Product Inventory System
 
-A full-stack Product & Inventory Management application built with **React.js** (web), **React Native / Expo** (mobile), and a shared **Node.js / Express** REST API.
+A full-stack **Product & Inventory Management Application** built with **React.js** (web), **React Native / Expo** (mobile), and a shared **Node.js / Express** REST API. It enables warehouse and retail teams to manage product catalogs in INR (`₹`), organize categories, monitor low-stock alerts, and track real-time stock additions and reductions with full movement history across both web and mobile platforms.
 
 ---
 
