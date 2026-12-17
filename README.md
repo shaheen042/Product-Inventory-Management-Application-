@@ -1,35 +1,141 @@
-# Product & Inventory Management Application
+# Product Inventory System
 
-A full-stack Product & Inventory Management system consisting of a shared REST API, a responsive React.js web application, and a React Native (Expo) mobile application.
+A full-stack Product & Inventory Management application built with **React.js** (web), **React Native / Expo** (mobile), and a shared **Node.js / Express** REST API.
 
-## Structure
+---
 
-- `mock-api/` — Express REST API with JSON persistence (`data/db.json`) on port `5000`
-- `react-web/` — React.js + Vite + Tailwind CSS + React Router + Axios web application
-- `react-native/` — React Native (Expo) + React Navigation + Axios mobile application
+## 1. Project Architecture
 
-## Running Locally
+The workspace is split into three independent packages that share a single REST API contract:
 
-### 1. Start the REST API
+```text
+Product & Inventory Management Application/
+├── mock-api/                  # Shared REST API (Express + JSON persistence)
+│   ├── data/db.json           # Seeded Indian retail catalog, categories & stock logs
+│   └── server.js              # API routes, validation, and stock movement tracking
+│
+├── react-web/                 # React.js Web Application (Vite + Tailwind CSS)
+│   └── src/
+│       ├── components/        # Reusable UI (DataTable, StatCard, StatusBadge, ConfirmModal, etc.)
+│       ├── pages/             # Dashboard, ProductList, ProductForm, ProductDetails, Categories, Inventory
+│       ├── layouts/           # Responsive sidebar & mobile drawer layout
+│       ├── services/          # Axios client and resource service functions
+│       ├── hooks/             # Custom hooks (useProducts, useCategories, useDebounce)
+│       ├── context/           # ToastContext for global notifications
+│       └── utils/             # INR currency formatters and form validators
+│
+└── react-native/              # React Native Mobile Application (Expo SDK 58)
+    └── src/
+        ├── components/        # ProductCard, ProductFormBody, StatCard, StatusBadge, AppInput, AppButton
+        ├── screens/           # Dashboard, ProductList, ProductDetails, Add/EditProduct, Categories, Inventory
+        ├── navigation/        # Bottom Tab + Native Stack navigators
+        ├── services/          # Axios client and resource service functions
+        ├── hooks/             # useApiResource hook with pull-to-refresh & loading/error states
+        └── utils/             # Theme tokens, INR formatters, and validators
+```
+
+**Design Highlights**
+- **Separation of concerns**: UI components stay stateless where possible; API calls live in `services/`, shared fetching logic in `hooks/`, and validation/formatting in `utils/`.
+- **Validation on both client and server**: Required fields, unique SKU enforcement, positive pricing, non-negative stock quantities, and category-in-use protection before deletion.
+- **Direct dashboard entry**: Opens directly to the Dashboard with live KPI summaries, recent products, and low-stock alerts.
+
+---
+
+## 2. Installation & Execution
+
+### Prerequisites
+- **Node.js** v18+ and **npm**
+- **Expo Go** app on Android/iOS (or Android Studio Emulator) for mobile testing
+
+### 1. Start the Mock REST API
 ```bash
 cd mock-api
 npm install
 npm start
 ```
-The API listens at `http://localhost:5000/api`.
+Runs at `http://localhost:5000/api` (binds `0.0.0.0:5000`).
 
-### 2. Start the Web App
+### 2. Start the React.js Web Application
 ```bash
 cd react-web
 npm install
 npm run dev
 ```
-Open `http://localhost:5001`.
+Open **`http://localhost:5001`** in your browser. Vite proxies `/api/*` requests to `http://localhost:5000`.
 
-### 3. Start the Mobile App
+To create a production build:
+```bash
+cd react-web
+npm run build
+```
+
+### 3. Start the React Native Mobile Application
 ```bash
 cd react-native
 npm install
 npm start
 ```
-Use Expo Go, an Android emulator (`10.0.2.2:5000`), or an iOS simulator (`localhost:5000`).
+- **Android Emulator**: Press `a` in the Expo terminal. The app automatically uses `http://10.0.2.2:5000/api`.
+- **iOS Simulator**: Press `i` in the Expo terminal (`http://localhost:5000/api`).
+- **Physical Device (Expo Go)**: Set `EXPO_PUBLIC_API_URL` to your machine's LAN IP or tunnel URL before starting Expo:
+  ```bash
+  EXPO_PUBLIC_API_URL=http://<YOUR-PC-IP>:5000/api npm start
+  ```
+
+---
+
+## 3. API Documentation & Mock API Configuration
+
+The mock API is configured in [`mock-api/server.js`](mock-api/server.js) with JSON persistence in [`mock-api/data/db.json`](mock-api/data/db.json).
+
+- **Base URL**: `http://localhost:5000/api`
+- **Port**: Configurable via `PORT` environment variable (defaults to `5000`)
+- **Low-stock threshold**: `10` units (`LOW_STOCK_THRESHOLD`)
+- **JSON body limit**: `25mb` (supports base64 product photo uploads)
+
+### Endpoints
+
+#### Health
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Returns server status and timestamp |
+
+#### Products
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/products` | List all products (supports `?search=` and `?categoryId=`) |
+| `GET` | `/api/products/:id` | Get single product details |
+| `POST` | `/api/products` | Create product (auto-generates `PRD-XXXX` ID) |
+| `PUT` | `/api/products/:id` | Update an existing product |
+| `DELETE` | `/api/products/:id` | Delete a product |
+
+**Product Validation Rules:**
+- `name` and `sku` are required (`sku` must be unique, case-insensitive).
+- `price` must be greater than `0`.
+- `quantity` cannot be negative.
+- `categoryId` must reference an existing category.
+
+#### Categories
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/categories` | List all categories (supports `?search=`) |
+| `POST` | `/api/categories` | Create a new category |
+| `PUT` | `/api/categories/:id` | Update category and sync `categoryName` on products |
+| `DELETE` | `/api/categories/:id` | Delete category (blocked with `409` if assigned to products) |
+
+#### Inventory
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/inventory` | Returns inventory summary, low-stock products, stock movement history, and products |
+| `POST` | `/api/inventory/adjust` | Adjust stock (`type`: `"ADD"` or `"REDUCE"`, `quantity`: positive integer, `reason`: string) |
+
+**Sample `POST /api/inventory/adjust` Payload:**
+```json
+{
+  "productId": "PRD-1001",
+  "type": "ADD",
+  "quantity": 10,
+  "reason": "Restock from Distributor #IN-412"
+}
+```
+If a `REDUCE` adjustment would make stock negative, the API responds with `400 Bad Request`.
