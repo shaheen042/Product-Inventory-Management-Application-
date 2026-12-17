@@ -139,3 +139,23 @@ The mock API is configured in [`mock-api/server.js`](mock-api/server.js) with JS
 }
 ```
 If a `REDUCE` adjustment would make stock negative, the API responds with `400 Bad Request`.
+
+---
+
+## 4. Screenshots
+
+### Web Application (`react-web`)
+
+#### Product Listing
+![Web Product Listing](screenshots/web-products.png)
+
+#### Inventory Management
+![Web Inventory Management](screenshots/web-inventory.png)
+
+### Mobile Application (`react-native`)
+
+#### Dashboard & Inventory
+| Dashboard | Inventory |
+| :---: | :---: |
+| ![Mobile Dashboard](screenshots/mobile-dashboard.jpg) | ![Mobile Inventory](screenshots/mobile-inventory.jpg) |
+
