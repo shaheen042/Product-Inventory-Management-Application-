@@ -146,8 +146,14 @@ If a `REDUCE` adjustment would make stock negative, the API responds with `400 B
 
 ### Web Application (`react-web`)
 
+#### Dashboard
+![Web Dashboard](screenshots/web-dashboard.png)
+
 #### Product Listing
 ![Web Product Listing](screenshots/web-products.png)
+
+#### Category Management
+![Web Category Management](screenshots/web-categories.png)
 
 #### Inventory Management
 ![Web Inventory Management](screenshots/web-inventory.png)
