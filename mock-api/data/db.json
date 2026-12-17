@@ -1,0 +1,215 @@
+{
+  "categories": [
+    {
+      "id": "cat-101",
+      "name": "Electronics & Accessories",
+      "description": "Power banks, earphones, chargers, and mobile accessories",
+      "status": "ACTIVE",
+      "createdAt": "2026-10-12T09:15:00.000Z"
+    },
+    {
+      "id": "cat-102",
+      "name": "Groceries & Staples",
+      "description": "Atta, tea, rice, pulses, and daily kitchen essentials",
+      "status": "ACTIVE",
+      "createdAt": "2026-10-14T11:30:00.000Z"
+    },
+    {
+      "id": "cat-103",
+      "name": "Home & Kitchen",
+      "description": "Pressure cookers, mixer grinders, and kitchen appliances",
+      "status": "ACTIVE",
+      "createdAt": "2026-10-18T14:20:00.000Z"
+    },
+    {
+      "id": "cat-104",
+      "name": "Stationery & Office",
+      "description": "Notebooks, copier paper, pens, and office supplies",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-02T08:45:00.000Z"
+    },
+    {
+      "id": "cat-105",
+      "name": "Personal Care",
+      "description": "Soaps, hair oil, toothpaste, and daily hygiene products",
+      "status": "INACTIVE",
+      "createdAt": "2026-11-08T16:10:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "PRD-1001",
+      "name": "boAt Rockerz 255 Pro+ Neckband",
+      "sku": "ELEC-1021",
+      "categoryId": "cat-101",
+      "categoryName": "Electronics & Accessories",
+      "description": "Wireless Bluetooth neckband with ASAP charge, IPX7 water resistance, and 40-hour playback.",
+      "price": 1299,
+      "quantity": 23,
+      "image": "https://www.boat-lifestyle.com/cdn/shop/files/R255Pro_-FI_Black01.png?v=1713177293",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-10T10:00:00.000Z",
+      "updatedAt": "2026-12-17T16:41:51.493Z"
+    },
+    {
+      "id": "PRD-1002",
+      "name": "Mi 20000mAh Power Bank 3i",
+      "sku": "ELEC-1045",
+      "categoryId": "cat-101",
+      "categoryName": "Electronics & Accessories",
+      "description": "Triple output 18W fast charging lithium polymer power bank with dual USB-A and Type-C input.",
+      "price": 1999,
+      "quantity": 7,
+      "image": "https://rukminim2.flixcart.com/image/300/300/xif0q/power-bank/r/f/5/power-bank-20000-plm18zm-mi-enriched-transparent-original-imafvtc7x9zgrzbz.png",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-12T09:30:00.000Z",
+      "updatedAt": "2026-12-05T11:20:00.000Z"
+    },
+    {
+      "id": "PRD-1003",
+      "name": "Aashirvaad Shudh Chakki Atta (10 kg)",
+      "sku": "GROC-2010",
+      "categoryId": "cat-102",
+      "categoryName": "Groceries & Staples",
+      "description": "100% whole wheat chakki-ground atta, 10 kg retail pack.",
+      "price": 465,
+      "quantity": 42,
+      "image": "https://m.media-amazon.com/images/I/91Lj2AJXfOL.jpg",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-15T13:10:00.000Z",
+      "updatedAt": "2026-12-08T09:05:00.000Z"
+    },
+    {
+      "id": "PRD-1004",
+      "name": "Tata Tea Gold Leaf (500 g)",
+      "sku": "GROC-2034",
+      "categoryId": "cat-102",
+      "categoryName": "Groceries & Staples",
+      "description": "Assam CTC tea blended with 15% gently rolled long leaves, 500 g pouch.",
+      "price": 295,
+      "quantity": 8,
+      "image": "https://m.media-amazon.com/images/I/517iuFl4BPL.jpg",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-20T15:40:00.000Z",
+      "updatedAt": "2026-12-10T16:45:00.000Z"
+    },
+    {
+      "id": "PRD-1005",
+      "name": "Prestige Svachh Pressure Cooker (5L)",
+      "sku": "HOME-3012",
+      "categoryId": "cat-103",
+      "categoryName": "Home & Kitchen",
+      "description": "5-litre hard anodised aluminium pressure cooker with spillage-control lid, induction compatible.",
+      "price": 2350,
+      "quantity": 14,
+      "image": "https://m.media-amazon.com/images/I/71lX5BofA0L.jpg",
+      "status": "ACTIVE",
+      "createdAt": "2026-11-25T11:00:00.000Z",
+      "updatedAt": "2026-12-11T10:30:00.000Z"
+    },
+    {
+      "id": "PRD-1006",
+      "name": "Bajaj GX-1 Mixer Grinder 500W",
+      "sku": "HOME-3055",
+      "categoryId": "cat-103",
+      "categoryName": "Home & Kitchen",
+      "description": "500W copper motor mixer grinder with 3 stainless steel jars for wet and dry grinding.",
+      "price": 2199,
+      "quantity": 5,
+      "image": "https://www.indianonshop.com/wp-content/uploads/2020/10/GX-1-MIXER-1.jpg",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-01T08:25:00.000Z",
+      "updatedAt": "2026-12-12T12:00:00.000Z"
+    },
+    {
+      "id": "PRD-1007",
+      "name": "Classmate A4 Long Notebook (Pack of 6)",
+      "sku": "STAT-4018",
+      "categoryId": "cat-104",
+      "categoryName": "Stationery & Office",
+      "description": "Single-line ruled 172-page A4 notebooks, pack of 6.",
+      "price": 330,
+      "quantity": 65,
+      "image": "https://m.media-amazon.com/images/I/51h0LwphEjL.jpg",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-03T14:50:00.000Z",
+      "updatedAt": "2026-12-14T17:10:00.000Z"
+    },
+    {
+      "id": "PRD-1008",
+      "name": "JK Copier A4 Paper Ream (500 Sheets)",
+      "sku": "STAT-4040",
+      "categoryId": "cat-104",
+      "categoryName": "Stationery & Office",
+      "description": "75 GSM multipurpose white A4 printing paper, 500 sheets per ream.",
+      "price": 285,
+      "quantity": 0,
+      "image": "https://m.media-amazon.com/images/I/71kmALRtskL.jpg",
+      "status": "INACTIVE",
+      "createdAt": "2026-12-05T10:15:00.000Z",
+      "updatedAt": "2026-12-15T12:30:00.000Z"
+    }
+  ],
+  "movements": [
+    {
+      "id": "MOV-9001",
+      "productId": "PRD-1001",
+      "productName": "boAt Rockerz 255 Pro+ Neckband",
+      "sku": "ELEC-1021",
+      "type": "ADD",
+      "quantity": 15,
+      "previousStock": 9,
+      "newStock": 24,
+      "reason": "Restock from Distributor #IN-412",
+      "createdAt": "2026-12-01T14:15:00.000Z"
+    },
+    {
+      "id": "MOV-9002",
+      "productId": "PRD-1002",
+      "productName": "Mi 20000mAh Power Bank 3i",
+      "sku": "ELEC-1045",
+      "type": "REDUCE",
+      "quantity": 5,
+      "previousStock": 12,
+      "newStock": 7,
+      "reason": "Retail counter dispatch",
+      "createdAt": "2026-12-05T11:20:00.000Z"
+    },
+    {
+      "id": "MOV-9003",
+      "productId": "PRD-1004",
+      "productName": "Tata Tea Gold Leaf (500 g)",
+      "sku": "GROC-2034",
+      "type": "REDUCE",
+      "quantity": 12,
+      "previousStock": 20,
+      "newStock": 8,
+      "reason": "Kirana wholesale order #88",
+      "createdAt": "2026-12-10T16:45:00.000Z"
+    },
+    {
+      "id": "MOV-9004",
+      "productId": "PRD-1006",
+      "productName": "Bajaj GX-1 Mixer Grinder 500W",
+      "sku": "HOME-3055",
+      "type": "REDUCE",
+      "quantity": 3,
+      "previousStock": 8,
+      "newStock": 5,
+      "reason": "Store pickup orders",
+      "createdAt": "2026-12-12T12:00:00.000Z"
+    },
+    {
+      "id": "MOV-9005",
+      "productId": "PRD-1001",
+      "productName": "boAt Rockerz 255 Pro+ Neckband",
+      "sku": "ELEC-1021",
+      "type": "REDUCE",
+      "quantity": 1,
+      "previousStock": 24,
+      "newStock": 23,
+      "reason": "Manual stock reduction",
+      "createdAt": "2026-12-17T16:41:51.493Z"
+    }
+  ]
+}
