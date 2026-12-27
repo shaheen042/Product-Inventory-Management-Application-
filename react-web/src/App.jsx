@@ -9,6 +9,11 @@ import ProductFormPage from './pages/ProductFormPage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
 import CategoryListPage from './pages/CategoryListPage';
 import InventoryPage from './pages/InventoryPage';
+import LowStockPage from './pages/LowStockPage';
+import VendorsPage from './pages/VendorsPage';
+import InvoicesPage from './pages/InvoicesPage';
+import InvoiceFormPage from './pages/InvoiceFormPage';
+import InvoiceDetailsPage from './pages/InvoiceDetailsPage';
 
 export default function App() {
   return (
@@ -22,6 +27,11 @@ export default function App() {
           <Route path="products/:id/edit" element={<ProductFormPage />} />
           <Route path="categories" element={<CategoryListPage />} />
           <Route path="inventory" element={<InventoryPage />} />
+          <Route path="low-stock" element={<LowStockPage />} />
+          <Route path="vendors" element={<VendorsPage />} />
+          <Route path="invoices" element={<InvoicesPage />} />
+          <Route path="invoices/new" element={<InvoiceFormPage />} />
+          <Route path="invoices/:id" element={<InvoiceDetailsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

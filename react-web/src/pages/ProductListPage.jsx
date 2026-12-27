@@ -97,9 +97,8 @@ export default function ProductListPage() {
       align: 'right',
       render: (row) => (
         <span
-          className={`tabular-nums font-medium ${
-            row.quantity <= 10 ? 'text-amber-700' : 'text-slate-800'
-          }`}
+          className={`tabular-nums font-medium ${row.quantity <= 10 ? 'text-amber-700' : 'text-slate-800'
+            }`}
         >
           {row.quantity}
         </span>
@@ -147,7 +146,7 @@ export default function ProductListPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Products</h1>
+          <h1 className="text-2xl font-bold text-black tracking-tight">Products</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Manage catalog items, pricing, and availability.
           </p>

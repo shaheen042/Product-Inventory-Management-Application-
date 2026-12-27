@@ -1,6 +1,6 @@
-# Product Inventory System
+# Stock Pilot
 
-A full-stack **Product & Inventory Management Application** built with **React.js** (web), **React Native / Expo** (mobile), and a shared **Node.js / Express** REST API. It enables warehouse and retail teams to manage product catalogs, organize categories, monitor low-stock alerts, and track real-time stock additions and reductions with full movement history across both web and mobile platforms.
+A full-stack **Product & Inventory Management Application** built with **React.js** (web), **React Native / Expo** (mobile), and a shared **Node.js / Express + Supabase (PostgreSQL)** backend. It enables warehouse and retail teams to manage product catalogs, organize categories, monitor low-stock alerts, and track real-time stock additions and reductions with full movement history across both web and mobile platforms.
 
 ---
 
@@ -10,9 +10,12 @@ The workspace is split into three independent packages that share a single REST 
 
 ```text
 Product & Inventory Management Application/
-├── mock-api/                  # Shared REST API (Express + JSON persistence)
-│   ├── data/db.json           # Seeded Indian retail catalog, categories & stock logs
-│   └── server.js              # API routes, validation, and stock movement tracking
+├── backend/                   # Express REST API + Supabase (PostgreSQL & Storage)
+│   ├── config/supabase.js     # Supabase client configuration
+│   ├── routes/                # Modular routes (products, categories, inventory)
+│   ├── supabase/              # schema.sql (tables + RPC) & seed.sql (initial catalog)
+│   ├── utils/helpers.js       # Row mappers, ID generation & Storage image uploads
+│   └── server.js              # Express entry point
 │
 ├── react-web/                 # React.js Web Application (Vite + Tailwind CSS)
 │   └── src/
@@ -47,9 +50,12 @@ Product & Inventory Management Application/
 - **Node.js** v18+ and **npm**
 - **Expo Go** app on Android/iOS (or Android Studio Emulator) for mobile testing
 
-### 1. Start the Mock REST API
+### 1. Configure Supabase & Start the Backend
+1. Create a Supabase project, open **SQL Editor**, and run [`backend/supabase/schema.sql`](backend/supabase/schema.sql) followed by [`backend/supabase/seed.sql`](backend/supabase/seed.sql).
+2. Create `backend/.env` from `backend/.env.example` and add your `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Install and start the backend:
 ```bash
-cd mock-api
+cd backend
 npm install
 npm start
 ```
@@ -84,9 +90,9 @@ npm start
 
 ---
 
-## 3. API Documentation & Mock API Configuration
+## 3. API Documentation & Supabase Configuration
 
-The mock API is configured in [`mock-api/server.js`](mock-api/server.js) with JSON persistence in [`mock-api/data/db.json`](mock-api/data/db.json).
+The Express backend is configured in [`backend/server.js`](backend/server.js) and connects to **Supabase PostgreSQL** via [`backend/config/supabase.js`](backend/config/supabase.js).
 
 - **Base URL**: `http://localhost:5000/api`
 - **Port**: Configurable via `PORT` environment variable (defaults to `5000`)
@@ -139,29 +145,4 @@ The mock API is configured in [`mock-api/server.js`](mock-api/server.js) with JS
 }
 ```
 If a `REDUCE` adjustment would make stock negative, the API responds with `400 Bad Request`.
-
----
-
-## 4. Screenshots
-
-### Web Application (`react-web`)
-
-#### Dashboard
-![Web Dashboard](screenshots/web-dashboard.png)
-
-#### Product Listing
-![Web Product Listing](screenshots/web-products.png)
-
-#### Category Management
-![Web Category Management](screenshots/web-categories.png)
-
-#### Inventory Management
-![Web Inventory Management](screenshots/web-inventory.png)
-
-### Mobile Application (`react-native`)
-
-#### Dashboard & Inventory
-| Dashboard | Inventory |
-| :---: | :---: |
-| ![Mobile Dashboard](screenshots/mobile-dashboard.jpg) | ![Mobile Inventory](screenshots/mobile-inventory.jpg) |
 

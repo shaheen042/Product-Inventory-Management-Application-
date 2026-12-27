@@ -114,7 +114,7 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Inventory</h1>
+        <h1 className="text-2xl font-bold text-black tracking-tight">Inventory</h1>
         <p className="text-sm text-slate-500 mt-0.5">
           Record stock receipts, deductions, and monitor low-stock SKUs.
         </p>

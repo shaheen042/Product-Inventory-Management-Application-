@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Product Inventory System",
-    "slug": "product-inventory-system",
+    "name": "Stock Pilot",
+    "slug": "stock-pilot",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
