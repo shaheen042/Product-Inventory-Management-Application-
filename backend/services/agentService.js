@@ -2,8 +2,46 @@ const { GoogleGenAI, Type } = require('@google/genai');
 const supabase = require('../config/supabase');
 const { generateNextId, mapProductRow } = require('../utils/helpers');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const PRIMARY_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const FALLBACK_MODELS = [
+  PRIMARY_MODEL,
+  'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+].filter((v, i, a) => Boolean(v) && a.indexOf(v) === i);
+
 const LOW_STOCK_THRESHOLD = 10;
+
+async function generateWithFallback(ai, params) {
+  let lastError;
+  for (const model of FALLBACK_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await ai.models.generateContent({ ...params, model });
+      } catch (err) {
+        lastError = err;
+        const msg = String(err?.message || '');
+        const status = err?.status || err?.code;
+        const isTransient =
+          status === 503 ||
+          status === 429 ||
+          msg.includes('503') ||
+          msg.includes('UNAVAILABLE') ||
+          msg.includes('high demand');
+        const isNotFound = status === 404 || msg.includes('NOT_FOUND') || msg.includes('404');
+
+        if (isNotFound) break; // try next fallback model immediately
+        if (isTransient && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 800));
+          continue;
+        }
+        if (isTransient) break; // try next fallback model
+        throw err;
+      }
+    }
+  }
+  throw lastError || new Error('All AI models are temporarily busy. Please try again.');
+}
 
 // Short-lived in-memory store for pending write actions awaiting user approval
 const pendingActions = new Map();
@@ -361,8 +399,7 @@ async function runAgentChat(message, history = []) {
   let pendingAction = null;
 
   for (let step = 0; step < 5; step++) {
-    const response = await ai.models.generateContent({
-      model: MODEL,
+    const response = await generateWithFallback(ai, {
       contents,
       config: {
         systemInstruction,
@@ -523,8 +560,7 @@ async function transcribeAudio(buffer, mimeType = 'audio/webm') {
   const ai = getAiClient();
   const base64Audio = buffer.toString('base64');
 
-  const response = await ai.models.generateContent({
-    model: MODEL,
+  const response = await generateWithFallback(ai, {
     contents: [
       {
         role: 'user',
