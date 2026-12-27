@@ -1,7 +1,11 @@
 import api from './api';
 
 export async function sendAgentMessage(message, history = []) {
-  const { data } = await api.post('/agent/chat', { message, history });
+  const { data } = await api.post(
+    '/agent/chat',
+    { message, history },
+    { timeout: 45000 }
+  );
   return data;
 }
 
@@ -12,12 +16,12 @@ export async function sendAgentVoice(audioBlob, history = []) {
 
   const { data } = await api.post('/agent/voice', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
-    timeout: 30000,
+    timeout: 45000,
   });
   return data;
 }
 
 export async function confirmAgentAction(actionId) {
-  const { data } = await api.post('/agent/confirm', { actionId });
+  const { data } = await api.post('/agent/confirm', { actionId }, { timeout: 30000 });
   return data;
 }
